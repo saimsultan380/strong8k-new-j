@@ -15,7 +15,7 @@ export const PLACEHOLDER_LINKS = {
   contact: WHATSAPP_LINKS.contact,
   whatsapp: WHATSAPP_LINKS.whatsapp,
   resellerContact: WHATSAPP_LINKS.resellerContact,
-  installationGuide: "#activation",
+  installationGuide: "/strong-8k-iptv-installation/",
 } as const;
 
 export const SITE_CONTENT = {

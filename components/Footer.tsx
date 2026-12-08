@@ -109,6 +109,10 @@ export function Footer() {
                   { label: "Live Sports & Movies", href: "/#entertainment" },
                   { label: "8 Key Features", href: "/#features" },
                   { label: "4-Step Activation", href: "/#activation" },
+                  {
+                    label: "Installation Guide",
+                    href: "/strong-8k-iptv-installation/",
+                  },
                   { label: "Reseller Panel", href: "/#reseller" },
                   { label: "FAQs", href: "/#faq" },
                 ].map((item) => (

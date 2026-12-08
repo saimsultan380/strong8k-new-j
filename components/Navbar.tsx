@@ -79,7 +79,7 @@ export function Navbar() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-6 lg:flex" role="list">
+          <ul className="hidden items-center gap-5 lg:flex" role="list">
             {SITE_CONTENT.nav.items.map((item) => (
               <li key={item.href}>
                 <a
@@ -90,6 +90,14 @@ export function Navbar() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/strong-8k-iptv-installation/"
+                className="underline-sweep inline-flex min-h-[44px] items-center text-[length:var(--text-sm)] font-medium text-[var(--text-2)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--text)]"
+              >
+                Guide
+              </a>
+            </li>
           </ul>
 
           <div className="flex items-center gap-2.5">
@@ -199,6 +207,21 @@ export function Navbar() {
                         </a>
                       </li>
                     ))}
+                    <li>
+                      <a
+                        href="/strong-8k-iptv-installation/"
+                        onClick={() => setMenuOpen(false)}
+                        className="group flex min-h-[46px] items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent-text)]"
+                      >
+                        <span>Installation Guide</span>
+                        <CaretRight
+                          size={15}
+                          weight="bold"
+                          aria-hidden="true"
+                          className="text-[var(--text-2)] opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-text)] group-hover:opacity-100"
+                        />
+                      </a>
+                    </li>
                   </ul>
                 </nav>
               </div>
