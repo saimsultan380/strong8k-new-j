@@ -120,7 +120,9 @@ export default function InstallationGuidePage() {
             </div>
 
             <h1 className="relative z-10 w-full font-display-editorial text-[25px] leading-[1.14] font-semibold text-[var(--text)] sm:text-4xl lg:text-[length:var(--text-display-hero)] lg:leading-[var(--leading-display)]">
-              {d.hero.h1}
+              Strong <span className="text-gold-metallic">8K</span> IPTV
+              Installation Guide: Set Up Your{" "}
+              <span className="text-gold-metallic">8K IPTV</span> on Any Device
             </h1>
           </div>
 

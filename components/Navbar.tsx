@@ -7,8 +7,21 @@ import { CaretRight, List, X } from "@phosphor-icons/react";
 import { SITE_CONTENT } from "@/lib/content";
 import { BRAND_ASSETS } from "@/lib/tokens";
 import { MOTION_TOKENS } from "@/lib/motion";
+import { WHATSAPP_LINKS } from "@/lib/whatsapp";
 import { Container } from "./Container";
 import { ThemeToggle } from "./ThemeToggle";
+
+const HEADER_NAV_LINKS = [
+  { label: "Home", href: "/", external: false },
+  {
+    label: "Installation Guide",
+    href: "/strong-8k-iptv-installation/",
+    external: false,
+  },
+  { label: "Subscription Plan", href: "/#pricing", external: false },
+  { label: "Reseller", href: "/#reseller", external: false },
+  { label: "Contact", href: WHATSAPP_LINKS.contact, external: true },
+] as const;
 
 /**
  * Luxury Compact Navbar + Fixed Slide-Over Mobile Sidebar Drawer.
@@ -79,25 +92,19 @@ export function Navbar() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-5 lg:flex" role="list">
-            {SITE_CONTENT.nav.items.map((item) => (
-              <li key={item.href}>
+          <ul className="hidden items-center gap-6 lg:flex" role="list">
+            {HEADER_NAV_LINKS.map((item) => (
+              <li key={item.label}>
                 <a
-                  href={`/${item.href}`}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
                   className="underline-sweep inline-flex min-h-[44px] items-center text-[length:var(--text-sm)] font-medium text-[var(--text-2)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--text)]"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="/strong-8k-iptv-installation/"
-                className="underline-sweep inline-flex min-h-[44px] items-center text-[length:var(--text-sm)] font-medium text-[var(--text-2)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--text)]"
-              >
-                Guide
-              </a>
-            </li>
           </ul>
 
           <div className="flex items-center gap-2.5">
@@ -141,20 +148,20 @@ export function Navbar() {
               className="fixed inset-0 bg-black/55 backdrop-blur-xs"
             />
 
-            {/* Right Slide-Over Sidebar Panel */}
+            {/* Top-to-Bottom Slide-Down Overlay Panel */}
             <motion.aside
               id="mobile-nav-drawer"
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              initial={{ y: "-100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "-100%" }}
               transition={{
                 duration: 0.28,
                 ease: MOTION_TOKENS.ease.framerEditorial,
               }}
-              className="fixed inset-y-0 right-0 z-10 flex w-[86vw] max-w-[340px] flex-col justify-between border-l border-[var(--border-strong)] bg-[var(--bg)] p-6 shadow-2xl"
+              className="fixed inset-x-0 top-0 z-10 flex max-h-[88vh] flex-col justify-between overflow-y-auto border-b border-[var(--border-strong)] bg-[var(--bg)] p-6 shadow-2xl"
             >
               <div>
                 {/* Sidebar Header */}
@@ -187,13 +194,15 @@ export function Navbar() {
                   </button>
                 </div>
 
-                {/* Clean Navigation List (no count numbers) */}
+                {/* Clean Navigation List */}
                 <nav aria-label="Mobile sections" className="mt-4">
                   <ul className="space-y-1" role="list">
-                    {SITE_CONTENT.nav.items.map((item) => (
-                      <li key={item.href}>
+                    {HEADER_NAV_LINKS.map((item) => (
+                      <li key={item.label}>
                         <a
-                          href={`/${item.href}`}
+                          href={item.href}
+                          target={item.external ? "_blank" : undefined}
+                          rel={item.external ? "noopener noreferrer" : undefined}
                           onClick={() => setMenuOpen(false)}
                           className="group flex min-h-[46px] items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent-text)]"
                         >
@@ -207,21 +216,6 @@ export function Navbar() {
                         </a>
                       </li>
                     ))}
-                    <li>
-                      <a
-                        href="/strong-8k-iptv-installation/"
-                        onClick={() => setMenuOpen(false)}
-                        className="group flex min-h-[46px] items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent-text)]"
-                      >
-                        <span>Installation Guide</span>
-                        <CaretRight
-                          size={15}
-                          weight="bold"
-                          aria-hidden="true"
-                          className="text-[var(--text-2)] opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-text)] group-hover:opacity-100"
-                        />
-                      </a>
-                    </li>
                   </ul>
                 </nav>
               </div>
