@@ -41,10 +41,17 @@ export const metadata: Metadata = {
     description: SITE_CONTENT.seo.description,
     images: [BRAND_ASSETS.ogImagePng],
   },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: BRAND_ASSETS.faviconIco, sizes: "any" },
-      { url: "/brand/icon.png", type: "image/png", sizes: "64x64" },
+      { url: BRAND_ASSETS.faviconIco, sizes: "48x48 32x32 16x16", type: "image/x-icon" },
+      { url: "/brand/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/brand/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/brand/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: [
+      { url: BRAND_ASSETS.faviconIco, sizes: "48x48 32x32 16x16", type: "image/x-icon" },
     ],
     apple: [
       { url: "/brand/apple-icon.png", sizes: "180x180", type: "image/png" },

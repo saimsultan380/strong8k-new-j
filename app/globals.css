@@ -47,29 +47,31 @@
   }
 }
 
-/* Editorial Utility Classes */
-.font-display-editorial {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
-}
+/* Editorial Utility Classes (layered so Tailwind responsive utilities override cleanly) */
+@layer components {
+  .font-display-editorial {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
 
-.font-heading-editorial {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: var(--tracking-heading);
-  line-height: var(--leading-heading);
-}
+  .font-heading-editorial {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-heading);
+  }
 
-.micro-index {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-micro);
-  letter-spacing: var(--tracking-micro);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
+  .micro-index {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-micro);
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
 
-.tabular-figures {
-  font-variant-numeric: tabular-nums;
+  .tabular-figures {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* Editorial underline sweep on text buttons & nav links */

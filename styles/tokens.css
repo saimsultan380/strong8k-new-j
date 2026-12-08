@@ -191,7 +191,7 @@ html.dark {
    ========================================================================== */
 :root {
   --text-numeral-8k: clamp(4.5rem, 8.5vw + 1rem, 7.5rem);
-  --text-display-hero: clamp(2.375rem, 4.2vw + 0.9rem, 4.5rem);
+  --text-display-hero: clamp(1.75rem, 4.4vw + 0.75rem, 4.5rem);
   --text-display-xl: clamp(3rem, 5.8vw + 1rem, 6rem);
   --text-h2: clamp(1.875rem, 2.7vw + 0.85rem, 3.125rem);
   --text-h3: clamp(1.2rem, 1vw + 0.85rem, 1.5rem);

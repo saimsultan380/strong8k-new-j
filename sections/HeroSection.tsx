@@ -103,15 +103,18 @@ export function HeroSection() {
 
           <div
             data-hero-copy
-            className="relative z-10 mb-5 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-1.5 shadow-[var(--shadow-card)]"
+            className="relative z-10 mb-3.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-2.5 py-0.5 shadow-[var(--shadow-card)] sm:mb-5 sm:gap-2.5 sm:px-4 sm:py-1.5"
           >
-            <span aria-hidden="true" className="gold-sphere-3d h-2.5 w-2.5" />
-            <span className="micro-index font-semibold text-[var(--text)]">
+            <span
+              aria-hidden="true"
+              className="gold-sphere-3d h-1.5 w-1.5 shrink-0 sm:h-2.5 sm:w-2.5"
+            />
+            <span className="micro-index text-[9.5px] font-semibold tracking-[0.04em] text-[var(--text)] sm:text-[length:var(--text-micro)] sm:tracking-[var(--tracking-micro)]">
               STRONG 8K IPTV · OFFICIAL STREAMING &amp; PANEL
             </span>
           </div>
 
-          <h1 className="relative z-10 w-full font-display-editorial text-[length:var(--text-display-hero)] font-semibold text-[var(--text)]">
+          <h1 className="relative z-10 w-full font-display-editorial text-[25px] leading-[1.14] font-semibold text-[var(--text)] sm:text-4xl lg:text-[length:var(--text-display-hero)] lg:leading-[var(--leading-display)]">
             <span className="block overflow-hidden pb-1">
               <span data-hero-line className="block">
                 Strong <span className="text-gold-metallic">8K</span> IPTV: Buy
