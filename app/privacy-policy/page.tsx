@@ -2,6 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 
+import { BRAND_ASSETS } from "@/lib/tokens";
+
+const PAGE_URL = "https://strong8kiptv-uk.com/privacy-policy/";
+
 export const metadata: Metadata = {
   title: "Privacy Policy | Strong 8K IPTV",
   description:
@@ -11,7 +15,31 @@ export const metadata: Metadata = {
     follow: false,
   },
   alternates: {
-    canonical: "/privacy-policy",
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: PAGE_URL,
+    siteName: "Strong 8K IPTV",
+    title: "Privacy Policy | Strong 8K IPTV",
+    description:
+      "Learn how Strong 8K IPTV protects your privacy, handles order activation details, respects UK GDPR data rights, and keeps browsing preferences secure.",
+    images: [
+      {
+        url: BRAND_ASSETS.ogImagePng,
+        width: BRAND_ASSETS.logoDimensions.og.width,
+        height: BRAND_ASSETS.logoDimensions.og.height,
+        alt: "Privacy Policy | Strong 8K IPTV",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Strong 8K IPTV",
+    description:
+      "Learn how Strong 8K IPTV protects your privacy, handles order activation details, respects UK GDPR data rights, and keeps browsing preferences secure.",
+    images: [BRAND_ASSETS.ogImagePng],
   },
 };
 
@@ -75,7 +103,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
       subtitle="How Strong 8K IPTV collects, safeguards, and minimizes personal data across subscriptions, 24-hour free trials, and customer support."
       lastUpdated="December 2026"
-      currentPath="/privacy-policy"
+      currentPath="/privacy-policy/"
       sections={SECTIONS}
     />
   );

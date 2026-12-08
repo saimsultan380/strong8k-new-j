@@ -2,6 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 
+import { BRAND_ASSETS } from "@/lib/tokens";
+
+const PAGE_URL = "https://strong8kiptv-uk.com/acceptable-use-policy/";
+
 export const metadata: Metadata = {
   title: "Acceptable Use Policy | Strong 8K IPTV",
   description:
@@ -11,7 +15,31 @@ export const metadata: Metadata = {
     follow: false,
   },
   alternates: {
-    canonical: "/acceptable-use-policy",
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: PAGE_URL,
+    siteName: "Strong 8K IPTV",
+    title: "Acceptable Use Policy | Strong 8K IPTV",
+    description:
+      "Acceptable Use Policy for Strong 8K IPTV subscribers and Strong 8K Reseller Panel operators, covering connection limits, security, and fair usage.",
+    images: [
+      {
+        url: BRAND_ASSETS.ogImagePng,
+        width: BRAND_ASSETS.logoDimensions.og.width,
+        height: BRAND_ASSETS.logoDimensions.og.height,
+        alt: "Acceptable Use Policy | Strong 8K IPTV",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Acceptable Use Policy | Strong 8K IPTV",
+    description:
+      "Acceptable Use Policy for Strong 8K IPTV subscribers and Strong 8K Reseller Panel operators, covering connection limits, security, and fair usage.",
+    images: [BRAND_ASSETS.ogImagePng],
   },
 };
 
@@ -63,7 +91,7 @@ export default function AcceptableUsePolicyPage() {
       title="Acceptable Use Policy"
       subtitle="Fair-use, single-stream connection rules, account security standards, and reseller panel compliance guidelines for Strong 8K IPTV."
       lastUpdated="December 2026"
-      currentPath="/acceptable-use-policy"
+      currentPath="/acceptable-use-policy/"
       sections={SECTIONS}
     />
   );

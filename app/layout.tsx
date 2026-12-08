@@ -11,7 +11,10 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://strong8k-iptv.example.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://strong8kiptv-uk.com";
+
+const IS_PREVIEW_ENV =
+  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,13 +23,17 @@ export const metadata: Metadata = {
   verification: {
     google: "tG6T6JNNvFEpecO8_FyCOzKP_lU2CY-sT9_VlYbxuhk",
   },
-  alternates: {
-    canonical: "/",
-  },
+  ...(IS_PREVIEW_ENV
+    ? {
+        robots: {
+          index: false,
+          follow: false,
+        },
+      }
+    : {}),
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "/",
     siteName: "Strong 8K IPTV",
     title: SITE_CONTENT.seo.title,
     description: SITE_CONTENT.seo.description,
@@ -83,19 +90,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: SITE_CONTENT.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <html
       lang="en-GB"
@@ -104,10 +98,6 @@ export default function RootLayout({
     >
       <head>
         <ThemeScript />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
       </head>
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">
         <Script

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://strong8k-iptv.example.com/sitemap.xml
+Sitemap: https://strong8kiptv-uk.com/sitemap.xml

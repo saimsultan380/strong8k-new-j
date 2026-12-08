@@ -2,6 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 
+import { BRAND_ASSETS } from "@/lib/tokens";
+
+const PAGE_URL = "https://strong8kiptv-uk.com/refund-policy/";
+
 export const metadata: Metadata = {
   title: "Refund & Cancellation Policy | Strong 8K IPTV",
   description:
@@ -11,7 +15,31 @@ export const metadata: Metadata = {
     follow: false,
   },
   alternates: {
-    canonical: "/refund-policy",
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: PAGE_URL,
+    siteName: "Strong 8K IPTV",
+    title: "Refund & Cancellation Policy | Strong 8K IPTV",
+    description:
+      "Review the Strong 8K IPTV Refund and Cancellation Policy, including 24-hour free trial evaluation, activation assistance, and refund eligibility.",
+    images: [
+      {
+        url: BRAND_ASSETS.ogImagePng,
+        width: BRAND_ASSETS.logoDimensions.og.width,
+        height: BRAND_ASSETS.logoDimensions.og.height,
+        alt: "Refund & Cancellation Policy | Strong 8K IPTV",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Refund & Cancellation Policy | Strong 8K IPTV",
+    description:
+      "Review the Strong 8K IPTV Refund and Cancellation Policy, including 24-hour free trial evaluation, activation assistance, and refund eligibility.",
+    images: [BRAND_ASSETS.ogImagePng],
   },
 };
 
@@ -72,7 +100,7 @@ export default function RefundPolicyPage() {
       title="Refund & Cancellation Policy"
       subtitle="Fair, straightforward guidelines covering our 24-hour risk-free trial, digital credential activation, technical support, and refund eligibility."
       lastUpdated="December 2026"
-      currentPath="/refund-policy"
+      currentPath="/refund-policy/"
       sections={SECTIONS}
     />
   );

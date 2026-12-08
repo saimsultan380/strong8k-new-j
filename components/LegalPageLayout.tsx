@@ -22,11 +22,11 @@ export interface LegalPageLayoutProps {
 }
 
 export const LEGAL_NAV_LINKS = [
-  { label: "Terms of Service", href: "/terms-of-service" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Refund Policy", href: "/refund-policy" },
-  { label: "Copyright & Disclaimer", href: "/dmca-copyright" },
-  { label: "Acceptable Use Policy", href: "/acceptable-use-policy" },
+  { label: "Terms of Service", href: "/terms-of-service/" },
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+  { label: "Refund Policy", href: "/refund-policy/" },
+  { label: "Copyright & Disclaimer", href: "/dmca-copyright/" },
+  { label: "Acceptable Use Policy", href: "/acceptable-use-policy/" },
 ] as const;
 
 /**
@@ -42,8 +42,35 @@ export function LegalPageLayout({
   currentPath,
   sections,
 }: LegalPageLayoutProps) {
+  const normalizedCurrentPath = currentPath.endsWith("/")
+    ? currentPath
+    : `${currentPath}/`;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://strong8kiptv-uk.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: title,
+        item: `https://strong8kiptv-uk.com${normalizedCurrentPath}`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-[var(--bg)] pt-8 pb-20 sm:pt-12 sm:pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Container>
         {/* Back to Home & Cross-Legal Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -91,7 +118,7 @@ export function LegalPageLayout({
             className="relative z-10 mt-8 flex flex-wrap gap-2"
           >
             {LEGAL_NAV_LINKS.map((item) => {
-              const active = item.href === currentPath;
+              const active = item.href === normalizedCurrentPath;
               return (
                 <Link
                   key={item.href}

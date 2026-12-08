@@ -2,6 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 
+import { BRAND_ASSETS } from "@/lib/tokens";
+
+const PAGE_URL = "https://strong8kiptv-uk.com/dmca-copyright/";
+
 export const metadata: Metadata = {
   title: "Copyright & Disclaimer Policy | Strong 8K IPTV",
   description:
@@ -11,7 +15,31 @@ export const metadata: Metadata = {
     follow: false,
   },
   alternates: {
-    canonical: "/dmca-copyright",
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: PAGE_URL,
+    siteName: "Strong 8K IPTV",
+    title: "Copyright & Disclaimer Policy | Strong 8K IPTV",
+    description:
+      "Read the Strong 8K IPTV Copyright, Trademark, and Independent Platform Disclaimer regarding third-party broadcasters, apps, and streaming services.",
+    images: [
+      {
+        url: BRAND_ASSETS.ogImagePng,
+        width: BRAND_ASSETS.logoDimensions.og.width,
+        height: BRAND_ASSETS.logoDimensions.og.height,
+        alt: "Copyright & Disclaimer Policy | Strong 8K IPTV",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Copyright & Disclaimer Policy | Strong 8K IPTV",
+    description:
+      "Read the Strong 8K IPTV Copyright, Trademark, and Independent Platform Disclaimer regarding third-party broadcasters, apps, and streaming services.",
+    images: [BRAND_ASSETS.ogImagePng],
   },
 };
 
@@ -60,7 +88,7 @@ export default function DmcaCopyrightPage() {
       title="Copyright & Disclaimer"
       subtitle="Important disclosures regarding independent streaming platforms, third-party IPTV player applications, trademarks, and intellectual property."
       lastUpdated="December 2026"
-      currentPath="/dmca-copyright"
+      currentPath="/dmca-copyright/"
       sections={SECTIONS}
     />
   );

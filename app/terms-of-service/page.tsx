@@ -2,6 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 
+import { BRAND_ASSETS } from "@/lib/tokens";
+
+const PAGE_URL = "https://strong8kiptv-uk.com/terms-of-service/";
+
 export const metadata: Metadata = {
   title: "Terms of Service | Strong 8K IPTV",
   description:
@@ -11,7 +15,31 @@ export const metadata: Metadata = {
     follow: false,
   },
   alternates: {
-    canonical: "/terms-of-service",
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: PAGE_URL,
+    siteName: "Strong 8K IPTV",
+    title: "Terms of Service | Strong 8K IPTV",
+    description:
+      "Read the Strong 8K IPTV Terms of Service covering subscription plans, account activation, single-stream usage, compatible devices, and reseller panel terms.",
+    images: [
+      {
+        url: BRAND_ASSETS.ogImagePng,
+        width: BRAND_ASSETS.logoDimensions.og.width,
+        height: BRAND_ASSETS.logoDimensions.og.height,
+        alt: "Terms of Service | Strong 8K IPTV",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | Strong 8K IPTV",
+    description:
+      "Read the Strong 8K IPTV Terms of Service covering subscription plans, account activation, single-stream usage, compatible devices, and reseller panel terms.",
+    images: [BRAND_ASSETS.ogImagePng],
   },
 };
 
@@ -84,7 +112,7 @@ export default function TermsOfServicePage() {
       title="Terms of Service"
       subtitle="Clear, transparent terms governing Strong 8K IPTV subscriptions, 24-hour free trials, compatible device usage, and reseller panel accounts."
       lastUpdated="December 2026"
-      currentPath="/terms-of-service"
+      currentPath="/terms-of-service/"
       sections={SECTIONS}
     />
   );
