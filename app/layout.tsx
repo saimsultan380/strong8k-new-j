@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { fontVariablesClassName } from "@/lib/fonts";
 import { SITE_CONTENT } from "@/lib/content";
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_CONTENT.seo.title,
   description: SITE_CONTENT.seo.description,
+  verification: {
+    google: "tG6T6JNNvFEpecO8_FyCOzKP_lU2CY-sT9_VlYbxuhk",
+  },
   alternates: {
     canonical: "/",
   },
@@ -106,6 +110,18 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">
+        <Script
+          id="gtm-script"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P5XW743V"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[var(--radius-sm)] focus:bg-[var(--accent-fill)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[var(--accent-on-fill)]"
