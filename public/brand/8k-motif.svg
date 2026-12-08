@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" fill="none" role="presentation" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="1.5">
+    <!-- Geometric editorial '8' -->
+    <rect x="24" y="24" width="184" height="106" rx="53" />
+    <rect x="14" y="130" width="204" height="126" rx="63" />
+    <rect x="68" y="58" width="96" height="42" rx="21" />
+    <rect x="62" y="166" width="108" height="54" rx="27" />
+    <!-- Geometric editorial 'K' -->
+    <path d="M264 24H322V122L414 24H486L382 132L496 256H420L322 148V256H264V24Z" stroke-linejoin="round" />
+  </g>
+</svg>
