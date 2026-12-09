@@ -18,7 +18,7 @@ const HEADER_NAV_LINKS = [
     href: "/strong-8k-iptv-installation/",
     external: false,
   },
-  { label: "Subscription Plan", href: "/#pricing", external: false },
+  { label: "Subscription Plan", href: "/strong-8k-subscription/", external: false },
   { label: "Reseller", href: "/#reseller", external: false },
   { label: "Contact", href: WHATSAPP_LINKS.contact, external: true },
 ] as const;

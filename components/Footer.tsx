@@ -135,6 +135,10 @@ export function Footer() {
               </h2>
               <ul className="space-y-2" role="list">
                 {[
+                  {
+                    label: "Subscription Plans",
+                    href: "/strong-8k-subscription/",
+                  },
                   { label: "1 Month Plan — £10", href: "/#pricing" },
                   { label: "3 Months Plan — £20", href: "/#pricing" },
                   { label: "6 Months Plan — £30", href: "/#pricing" },
