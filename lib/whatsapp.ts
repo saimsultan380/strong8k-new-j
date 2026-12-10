@@ -73,4 +73,16 @@ export const WHATSAPP_LINKS = {
   resellerContact: buildWhatsAppUrl(
     "Hi Strong 8K IPTV, I want details about the Strong 8K Reseller Panel."
   ),
+  reseller120: buildWhatsAppUrl(
+    "Hi Strong 8K IPTV, I want to buy the 120 Credits Strong 8K Reseller Panel."
+  ),
+  reseller240: buildWhatsAppUrl(
+    "Hi Strong 8K IPTV, I want to buy the 240 Credits Strong 8K Reseller Panel."
+  ),
+  reseller600: buildWhatsAppUrl(
+    "Hi Strong 8K IPTV, I want to buy the 600 Credits Strong 8K Reseller Panel."
+  ),
+  reseller1200: buildWhatsAppUrl(
+    "Hi Strong 8K IPTV, I want to buy the 1,200 Credits Strong 8K Reseller Panel."
+  ),
 } as const;

@@ -9,6 +9,7 @@ import { SmoothScrollProvider } from "@/lib/smooth-scroll";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { WhatsAppAnalyticsTracker } from "@/components/WhatsAppAnalyticsTracker";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://strong8kiptv-uk.com";
@@ -125,6 +126,7 @@ export default function RootLayout({
             <main id="main-content">{children}</main>
             <Footer />
             <FloatingWhatsApp />
+            <WhatsAppAnalyticsTracker />
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

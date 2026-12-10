@@ -113,7 +113,10 @@ export function Footer() {
                     label: "Installation Guide",
                     href: "/strong-8k-iptv-installation/",
                   },
-                  { label: "Reseller Panel", href: "/#reseller" },
+                  {
+                    label: "Reseller Panel",
+                    href: "/strong-8k-reseller-panel/",
+                  },
                   { label: "FAQs", href: "/#faq" },
                 ].map((item) => (
                   <li key={item.href}>
