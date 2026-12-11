@@ -20,7 +20,7 @@ const HEADER_NAV_LINKS = [
   },
   { label: "Subscription Plan", href: "/strong-8k-subscription/", external: false },
   { label: "Reseller", href: "/strong-8k-reseller-panel/", external: false },
-  { label: "Contact", href: WHATSAPP_LINKS.contact, external: true },
+  { label: "Contact", href: "/strong-8k-support/", external: false },
 ] as const;
 
 /**

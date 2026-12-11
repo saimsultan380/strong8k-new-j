@@ -113,10 +113,8 @@ export function Footer() {
                     label: "Installation Guide",
                     href: "/strong-8k-iptv-installation/",
                   },
-                  {
-                    label: "Reseller Panel",
-                    href: "/strong-8k-reseller-panel/",
-                  },
+                  { label: "Reseller Panel", href: "/strong-8k-reseller-panel/" },
+                  { label: "Contact & Support", href: "/strong-8k-support/" },
                   { label: "FAQs", href: "/#faq" },
                 ].map((item) => (
                   <li key={item.href}>
@@ -203,14 +201,12 @@ export function Footer() {
                   </span>
                 </div>
                 <div className="mt-3.5 flex flex-wrap gap-2">
-                  <a
-                    href={PLACEHOLDER_LINKS.contact}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/strong-8k-support/"
                     className="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[var(--text)] transition-colors hover:border-[var(--gold-500)]"
                   >
                     Contact Us
-                  </a>
+                  </Link>
                   <a
                     href={PLACEHOLDER_LINKS.whatsapp}
                     target="_blank"
