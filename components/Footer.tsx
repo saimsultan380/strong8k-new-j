@@ -114,6 +114,7 @@ export function Footer() {
                     href: "/strong-8k-iptv-installation/",
                   },
                   { label: "Reseller Panel", href: "/strong-8k-reseller-panel/" },
+                  { label: "Blogs & Guides", href: "/blogs/" },
                   { label: "Contact & Support", href: "/strong-8k-support/" },
                   { label: "FAQs", href: "/#faq" },
                 ].map((item) => (
