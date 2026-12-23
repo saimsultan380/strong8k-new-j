@@ -96,6 +96,49 @@ function renderSection(section: BlogSection) {
               <p key={p}>{p}</p>
             ))}
           </div>
+
+          {section.subsections && section.subsections.length > 0 && (
+            <div className="mt-6 space-y-5">
+              {section.subsections.map((sub) => (
+                <div
+                  key={sub.heading}
+                  className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-2)] p-5"
+                >
+                  <h3 className="font-heading-editorial text-lg font-semibold text-[var(--text)]">
+                    {sub.heading}
+                  </h3>
+                  <div className="mt-2.5 space-y-2.5 text-[length:var(--text-sm)] leading-relaxed text-[var(--text-2)]">
+                    {sub.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  {sub.bullets && sub.bullets.length > 0 && (
+                    <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" role="list">
+                      {sub.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="flex items-start gap-2 text-[length:var(--text-sm)] text-[var(--text-2)]"
+                        >
+                          <CheckCircle
+                            size={16}
+                            weight="fill"
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0 text-[var(--accent-text)]"
+                          />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {sub.outro && (
+                    <p className="mt-3 text-[length:var(--text-sm)] leading-relaxed text-[var(--text-2)]">
+                      {sub.outro}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       );
 
@@ -115,30 +158,38 @@ function renderSection(section: BlogSection) {
             </p>
           )}
 
-          <div className="mt-5 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)]">
+          <div className="mt-5 overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)]">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]">
-                  <th className="micro-index px-4 py-3 text-[11px] font-semibold text-[var(--accent-text)]">
-                    {section.headers[0]}
-                  </th>
-                  <th className="micro-index px-4 py-3 text-[11px] font-semibold text-[var(--accent-text)]">
-                    {section.headers[1]}
-                  </th>
+                  {section.headers.map((header) => (
+                    <th
+                      key={header}
+                      className="micro-index px-4 py-3 text-[11px] font-semibold text-[var(--accent-text)]"
+                    >
+                      {header}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                {section.rows.map(([col1, col2]) => (
+                {section.rows.map((row) => (
                   <tr
-                    key={col1}
+                    key={row[0]}
                     className="transition-colors hover:bg-[var(--surface-2)]/70"
                   >
-                    <td className="px-4 py-3 text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
-                      {col1}
-                    </td>
-                    <td className="px-4 py-3 text-[length:var(--text-sm)] text-[var(--text-2)]">
-                      {col2}
-                    </td>
+                    {row.map((cell, idx) => (
+                      <td
+                        key={`${row[0]}-${idx}`}
+                        className={`px-4 py-3 text-[length:var(--text-sm)] ${
+                          idx === 0
+                            ? "font-semibold text-[var(--text)]"
+                            : "text-[var(--text-2)]"
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -223,6 +274,57 @@ function renderSection(section: BlogSection) {
                         {p}
                       </p>
                     ))}
+                    {step.bullets && step.bullets.length > 0 && (
+                      <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2" role="list">
+                        {step.bullets.map((b) => (
+                          <li
+                            key={b}
+                            className="flex items-start gap-2 text-[length:var(--text-sm)] text-[var(--text-2)]"
+                          >
+                            <CheckCircle
+                              size={16}
+                              weight="fill"
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-[var(--accent-text)]"
+                            />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {step.table && (
+                      <div className="mt-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)]">
+                        <table className="w-full border-collapse text-left">
+                          <thead>
+                            <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]">
+                              <th className="micro-index px-4 py-2.5 text-[11px] font-semibold text-[var(--accent-text)]">
+                                {step.table.headers[0]}
+                              </th>
+                              <th className="micro-index px-4 py-2.5 text-[11px] font-semibold text-[var(--accent-text)]">
+                                {step.table.headers[1]}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[var(--border)]">
+                            {step.table.rows.map(([c1, c2]) => (
+                              <tr key={c1}>
+                                <td className="px-4 py-2.5 text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
+                                  {c1}
+                                </td>
+                                <td className="px-4 py-2.5 text-[length:var(--text-sm)] text-[var(--text-2)]">
+                                  {c2}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                    {step.note && (
+                      <p className="mt-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[length:var(--text-sm)] leading-relaxed text-[var(--text-2)]">
+                        {step.note}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -277,19 +379,41 @@ function renderSection(section: BlogSection) {
             </p>
           )}
 
-          <ol className="mt-3 space-y-2.5">
-            {section.steps.map((step, i) => (
-              <li
-                key={step}
-                className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 text-[length:var(--text-sm)] text-[var(--text-2)]"
-              >
-                <span className="micro-index mt-0.5 text-[11px] font-bold text-[var(--accent-text)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
+          {section.steps && section.steps.length > 0 && (
+            <ol className="mt-3 space-y-2.5">
+              {section.steps.map((step, i) => (
+                <li
+                  key={step}
+                  className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 text-[length:var(--text-sm)] text-[var(--text-2)]"
+                >
+                  <span className="micro-index mt-0.5 text-[11px] font-bold text-[var(--accent-text)]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {section.items && section.items.length > 0 && (
+            <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {section.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-2)] p-4"
+                >
+                  <h3 className="font-heading-editorial text-base font-semibold text-[var(--text)]">
+                    {item.title}
+                  </h3>
+                  <div className="mt-1.5 space-y-1.5 text-[length:var(--text-sm)] leading-relaxed text-[var(--text-2)]">
+                    {item.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {section.note && (
             <p className="mt-4 text-[length:var(--text-sm)] leading-relaxed text-[var(--text-2)]">
